@@ -6,15 +6,8 @@
 <title>Brasa PDV</title>
 <style>
   :root {
-    --fundo: #f1f2ee;
-    --papel: #ffffff;
-    --tinta: #1b2420;
-    --suave: #66706a;
-    --linha: #dfe2dc;
-    --verde: #1f5c45;
-    --verde-claro: #e3efe8;
-    --brasa: #bf3a2b;
-    --brasa-claro: #f6e4e1;
+    --fundo: #f1f2ee; --papel: #ffffff; --tinta: #1b2420; --suave: #66706a; --linha: #dfe2dc;
+    --verde: #1f5c45; --verde-claro: #e3efe8; --brasa: #bf3a2b; --brasa-claro: #f6e4e1;
     --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
     --sans: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
   }
@@ -26,17 +19,10 @@
   :focus-visible { outline: 2px solid var(--verde); outline-offset: 2px; }
   .suave { color: var(--suave); }
 
-  /* campos e botões */
   label { display: grid; gap: 4px; font-size: 13px; color: var(--suave); }
-  input, select {
-    width: 100%; padding: 9px 10px; background: var(--papel);
-    border: 1px solid var(--linha); border-radius: 6px; color: var(--tinta);
-  }
+  input, select { width: 100%; padding: 9px 10px; background: var(--papel); border: 1px solid var(--linha); border-radius: 6px; color: var(--tinta); }
   input:disabled, select:disabled { background: var(--fundo); color: var(--suave); }
-  .btn {
-    cursor: pointer; border: 1px solid var(--verde); background: var(--verde); color: #fff;
-    padding: 9px 16px; border-radius: 6px; font-weight: 600;
-  }
+  .btn { cursor: pointer; border: 1px solid var(--verde); background: var(--verde); color: #fff; padding: 9px 16px; border-radius: 6px; font-weight: 600; }
   .btn:hover { background: #184a37; }
   .btn:disabled { opacity: .6; cursor: wait; }
   .btn.sec { background: transparent; color: var(--verde); }
@@ -62,10 +48,14 @@
   .marca { font-family: var(--serif); font-size: 20px; font-weight: 600; }
   .usuario { display: flex; align-items: center; gap: 14px; font-size: 14px; }
   .miolo { padding-top: 24px; padding-bottom: 60px; display: grid; gap: 22px; }
+  .tela { display: grid; gap: 22px; }
+  .tela > h2 { font-size: 24px; }
 
   .periodo { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; }
   .periodo label { width: 150px; }
+  .voltar { justify-self: start; }
 
+  /* inicio */
   .hero { display: grid; grid-template-columns: minmax(240px, 1fr) minmax(0, 1.4fr); gap: 36px; align-items: center;
           background: var(--papel); border: 1px solid var(--linha); border-radius: 10px; padding: 26px 28px; }
   .hero .rotulo { margin: 0; color: var(--suave); }
@@ -80,30 +70,34 @@
   .fluxo-valores b { font-size: 18px; color: var(--tinta); font-variant-numeric: tabular-nums; }
   .fluxo-valores div:last-child { text-align: right; }
 
-  .duas { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .atalhos { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+  .atalho { cursor: pointer; text-align: left; background: var(--papel); border: 1px solid var(--linha); border-radius: 10px;
+            padding: 22px 24px; display: grid; gap: 4px; }
+  .atalho:hover { border-color: var(--verde); background: var(--verde-claro); }
+  .atalho b { font-family: var(--serif); font-size: 20px; font-weight: 600; }
+  .atalho span { color: var(--suave); font-size: 14px; }
+  .atalho.destaque { background: var(--verde); border-color: var(--verde); }
+  .atalho.destaque b, .atalho.destaque span { color: #fff; }
+  .atalho.destaque:hover { background: #184a37; }
+
+  /* telas internas */
   .bloco { background: var(--papel); border: 1px solid var(--linha); border-radius: 10px; padding: 22px 24px; }
   .bloco h2 { font-size: 19px; margin-bottom: 14px; }
-
-  .grafico-box { position: relative; height: 230px; }
+  .grafico-box { position: relative; height: 240px; }
   .vazio { color: var(--suave); padding: 20px 0; }
   .legenda { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 6px; font-size: 14px; }
   .legenda li { display: grid; grid-template-columns: 12px 1fr auto 56px; gap: 10px; align-items: center; }
   .legenda .ponto { width: 10px; height: 10px; border-radius: 50%; }
   .legenda .num { font-variant-numeric: tabular-nums; text-align: right; }
   .legenda .pct { color: var(--suave); }
-
+  .duas { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
   .ia-saida { white-space: pre-wrap; line-height: 1.6; margin: 14px 0 0; }
   .ia-origem { font-size: 13px; color: var(--suave); margin: 10px 0 0; }
 
-  .abas { display: flex; gap: 22px; border-bottom: 1px solid var(--linha); }
-  .abas button { background: none; border: 0; cursor: pointer; padding: 10px 0; color: var(--suave); border-bottom: 2px solid transparent; margin-bottom: -1px; font-size: 15px; }
-  .abas button.ativa { color: var(--tinta); font-weight: 600; border-color: var(--verde); }
   .painel { display: grid; gap: 16px; }
-
   .form-linha { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; align-items: end;
                 background: var(--papel); border: 1px solid var(--linha); border-radius: 10px; padding: 16px; }
   .form-linha .grande { grid-column: span 2; }
-
   .tabela-box { overflow-x: auto; background: var(--papel); border: 1px solid var(--linha); border-radius: 10px; }
   table { width: 100%; border-collapse: collapse; min-width: 560px; }
   th { text-align: left; font-weight: 600; font-size: 13px; color: var(--suave); padding: 10px 14px; border-bottom: 1px solid var(--linha); }
@@ -113,7 +107,6 @@
   td.entrada { color: var(--verde); font-weight: 600; }
   td.saida { color: var(--brasa); font-weight: 600; }
   td small { display: block; color: var(--suave); }
-
   .lista { list-style: none; margin: 0; padding: 0; background: var(--papel); border: 1px solid var(--linha); border-radius: 10px; }
   .lista li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--linha); }
   .lista li:last-child { border-bottom: 0; }
@@ -168,87 +161,108 @@
   </header>
 
   <main class="miolo">
-    <div class="periodo">
+    <button id="voltar" class="btn sec voltar" type="button" data-ir="inicio" hidden>← Voltar ao início</button>
+
+    <div id="periodo" class="periodo">
       <label>De <input id="inicio" type="date"></label>
       <label>Até <input id="fim" type="date"></label>
       <button id="btn-atualizar" class="btn sec" type="button">Atualizar</button>
     </div>
 
-    <section class="hero" aria-live="polite">
-      <div>
-        <p class="rotulo">Saldo do período</p>
-        <p id="saldo" class="saldo">R$ 0,00</p>
-        <p id="margem-texto" class="suave"></p>
+    <!-- INÍCIO -->
+    <section id="v-inicio" class="tela">
+      <div class="hero" aria-live="polite">
+        <div>
+          <p class="rotulo">Saldo do período</p>
+          <p id="saldo" class="saldo">R$ 0,00</p>
+          <p id="margem-texto" class="suave"></p>
+        </div>
+        <div>
+          <div class="barra" aria-hidden="true"><span id="barra-entradas"></span><span id="barra-saidas"></span></div>
+          <div class="fluxo-valores">
+            <div><b id="v-entradas">R$ 0,00</b><br>entraram</div>
+            <div><b id="v-saidas">R$ 0,00</b><br>saíram</div>
+          </div>
+        </div>
       </div>
-      <div>
-        <div class="barra" aria-hidden="true"><span id="barra-entradas"></span><span id="barra-saidas"></span></div>
-        <div class="fluxo-valores">
-          <div><b id="v-entradas">R$ 0,00</b><br>entraram</div>
-          <div><b id="v-saidas">R$ 0,00</b><br>saíram</div>
+      <nav class="atalhos" aria-label="Funcionalidades">
+        <button class="atalho destaque" type="button" data-ir="lancamentos"><b>Registrar lançamento</b><span>Anote uma venda ou um gasto</span></button>
+        <button class="atalho" type="button" data-ir="ia"><b>Dicas da IA</b><span>Veja para onde vai o dinheiro e onde economizar</span></button>
+        <button class="atalho" type="button" data-ir="categorias"><b>Categorias</b><span>Organize suas entradas e saídas</span></button>
+        <button class="atalho" type="button" data-ir="fornecedores"><b>Fornecedores</b><span>Cadastre quem vende para você</span></button>
+      </nav>
+    </section>
+
+    <!-- LANÇAMENTOS -->
+    <section id="v-lancamentos" class="tela" hidden>
+      <h2>Registrar lançamento</h2>
+      <div class="painel">
+        <form id="form-lanc" class="form-linha">
+          <label class="grande">Descrição <input name="descricao" maxlength="120" placeholder="Ex.: Picanha 20 kg" required></label>
+          <label>Valor (R$) <input name="valor" type="number" step="0.01" min="0.01" required></label>
+          <label>Tipo
+            <select name="tipo"><option value="SAIDA">Saída (gasto)</option><option value="ENTRADA">Entrada (venda)</option></select>
+          </label>
+          <label>Data <input name="data" type="date" required></label>
+          <label>Categoria <select name="categoriaId" required></select></label>
+          <label>Fornecedor <select name="fornecedorId"></select></label>
+          <button class="btn" type="submit">Registrar lançamento</button>
+        </form>
+        <div class="tabela-box">
+          <table>
+            <thead><tr><th>Data</th><th>Descrição</th><th>Categoria</th><th class="valor">Valor</th><th></th></tr></thead>
+            <tbody id="tbody-lanc"></tbody>
+          </table>
         </div>
       </div>
     </section>
 
-    <div class="duas">
-      <section class="bloco">
-        <h2>Para onde vai o dinheiro</h2>
-        <div class="grafico-box"><canvas id="grafico"></canvas></div>
-        <p id="grafico-vazio" class="vazio" hidden>Nenhuma saída nesse período. Registre uma compra para ver o gráfico.</p>
-        <ul id="legenda" class="legenda"></ul>
-      </section>
-      <section class="bloco">
-        <h2>Dicas da IA para o período</h2>
-        <p class="suave" style="margin:0 0 14px">A IA lê os totais por categoria e fornecedor e sugere onde economizar.</p>
-        <button id="btn-ia" class="btn" type="button">Gerar dicas</button>
-        <p id="ia-saida" class="ia-saida"></p>
-        <p id="ia-origem" class="ia-origem"></p>
-      </section>
-    </div>
-
-    <nav class="abas" aria-label="Cadastros">
-      <button type="button" class="ativa" data-aba="lancamentos">Lançamentos</button>
-      <button type="button" data-aba="categorias">Categorias</button>
-      <button type="button" data-aba="fornecedores">Fornecedores</button>
-    </nav>
-
-    <section id="aba-lancamentos" class="painel">
-      <form id="form-lanc" class="form-linha">
-        <label class="grande">Descrição <input name="descricao" maxlength="120" placeholder="Ex.: Picanha 20 kg" required></label>
-        <label>Valor (R$) <input name="valor" type="number" step="0.01" min="0.01" required></label>
-        <label>Tipo
-          <select name="tipo"><option value="SAIDA">Saída (gasto)</option><option value="ENTRADA">Entrada (venda)</option></select>
-        </label>
-        <label>Data <input name="data" type="date" required></label>
-        <label>Categoria <select name="categoriaId" required></select></label>
-        <label>Fornecedor <select name="fornecedorId"></select></label>
-        <button class="btn" type="submit">Registrar lançamento</button>
-      </form>
-      <div class="tabela-box">
-        <table>
-          <thead><tr><th>Data</th><th>Descrição</th><th>Categoria</th><th class="valor">Valor</th><th></th></tr></thead>
-          <tbody id="tbody-lanc"></tbody>
-        </table>
+    <!-- IA -->
+    <section id="v-ia" class="tela" hidden>
+      <h2>Dicas da IA</h2>
+      <div class="duas">
+        <section class="bloco">
+          <h2>Para onde vai o dinheiro</h2>
+          <div class="grafico-box"><canvas id="grafico"></canvas></div>
+          <p id="grafico-vazio" class="vazio" hidden>Nenhuma saída nesse período. Registre um gasto para ver o gráfico.</p>
+          <ul id="legenda" class="legenda"></ul>
+        </section>
+        <section class="bloco">
+          <h2>Onde economizar</h2>
+          <p class="suave" style="margin:0 0 14px">A IA lê os totais por categoria e fornecedor do período e sugere onde economizar.</p>
+          <button id="btn-ia" class="btn" type="button">Gerar dicas</button>
+          <p id="ia-saida" class="ia-saida"></p>
+          <p id="ia-origem" class="ia-origem"></p>
+        </section>
       </div>
     </section>
 
-    <section id="aba-categorias" class="painel" hidden>
-      <form id="form-cat" class="form-linha">
-        <label class="grande">Nome da categoria <input name="nome" maxlength="60" placeholder="Ex.: Sobremesas" required></label>
-        <label>Tipo
-          <select name="tipo"><option value="SAIDA">Saída (gasto)</option><option value="ENTRADA">Entrada (venda)</option></select>
-        </label>
-        <button class="btn" type="submit">Adicionar categoria</button>
-      </form>
-      <ul id="lista-cat" class="lista"></ul>
+    <!-- CATEGORIAS -->
+    <section id="v-categorias" class="tela" hidden>
+      <h2>Categorias</h2>
+      <div class="painel">
+        <form id="form-cat" class="form-linha">
+          <label class="grande">Nome da categoria <input name="nome" maxlength="60" placeholder="Ex.: Sobremesas" required></label>
+          <label>Tipo
+            <select name="tipo"><option value="SAIDA">Saída (gasto)</option><option value="ENTRADA">Entrada (venda)</option></select>
+          </label>
+          <button class="btn" type="submit">Adicionar categoria</button>
+        </form>
+        <ul id="lista-cat" class="lista"></ul>
+      </div>
     </section>
 
-    <section id="aba-fornecedores" class="painel" hidden>
-      <form id="form-forn" class="form-linha">
-        <label class="grande">Nome do fornecedor <input name="nome" maxlength="80" placeholder="Ex.: Frigorífico Boi Bom" required></label>
-        <label>Telefone <input name="telefone" maxlength="30" placeholder="Opcional"></label>
-        <button class="btn" type="submit">Adicionar fornecedor</button>
-      </form>
-      <ul id="lista-forn" class="lista"></ul>
+    <!-- FORNECEDORES -->
+    <section id="v-fornecedores" class="tela" hidden>
+      <h2>Fornecedores</h2>
+      <div class="painel">
+        <form id="form-forn" class="form-linha">
+          <label class="grande">Nome do fornecedor <input name="nome" maxlength="80" placeholder="Ex.: Frigorífico Boi Bom" required></label>
+          <label>Telefone <input name="telefone" maxlength="30" placeholder="Opcional"></label>
+          <button class="btn" type="submit">Adicionar fornecedor</button>
+        </form>
+        <ul id="lista-forn" class="lista"></ul>
+      </div>
     </section>
   </main>
 </div>
@@ -266,12 +280,12 @@
   const dataBr = iso => iso.split('-').reverse().join('/');
   const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   const CORES = ['#bf3a2b', '#d98a2b', '#c9b037', '#6f9a58', '#3f8a8c', '#4f67a6', '#855aa6', '#a85470'];
+  const TELAS = ['inicio', 'lancamentos', 'ia', 'categorias', 'fornecedores'];
 
-  const estado = { categorias: [], fornecedores: [] };
+  const estado = { categorias: [], fornecedores: [], fatias: [] };
   let grafico = null;
   let avisoTimer = null;
 
-  /* ---------- utilidades ---------- */
   function aviso(msg, erro = false) {
     const t = $('#toast');
     t.textContent = msg;
@@ -301,6 +315,19 @@
 
   const qs = () => 'inicio=' + $('#inicio').value + '&fim=' + $('#fim').value;
 
+  /* ---------- navegação entre telas ---------- */
+  function ir(nome) {
+    TELAS.forEach(t => { $('#v-' + t).hidden = t !== nome; });
+    $('#voltar').hidden = nome === 'inicio';
+    $('#periodo').hidden = nome === 'categorias' || nome === 'fornecedores';
+    if (nome === 'ia') renderGrafico(estado.fatias);
+    window.scrollTo(0, 0);
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-ir]');
+    if (b) ir(b.dataset.ir);
+  });
+
   /* ---------- login ---------- */
   function mostrarLogin() {
     $('#tela-app').hidden = true;
@@ -317,6 +344,7 @@
       $('#fim').value = iso(new Date(h.getFullYear(), h.getMonth() + 1, 0));
       $('#form-lanc').elements.data.value = iso(h);
     }
+    ir('inicio');
     await carregarCadastros();
     await atualizarPainel();
   }
@@ -365,8 +393,9 @@
         api('/api/relatorios/saidas-por-categoria?' + q),
         api('/api/lancamentos?' + q)
       ]);
+      estado.fatias = fatias;
       renderResumo(resumo);
-      renderGrafico(fatias);
+      if (!$('#v-ia').hidden) renderGrafico(fatias);
       renderLancamentos(lancs);
       $('#ia-saida').textContent = '';
       $('#ia-origem').textContent = '';
@@ -526,12 +555,6 @@
       await carregarCadastros();
     } catch (err) { aviso(err.message, true); }
   });
-
-  /* ---------- abas ---------- */
-  $$('[data-aba]').forEach(b => b.addEventListener('click', () => {
-    $$('[data-aba]').forEach(x => x.classList.toggle('ativa', x === b));
-    ['lancamentos', 'categorias', 'fornecedores'].forEach(n => { $('#aba-' + n).hidden = n !== b.dataset.aba; });
-  }));
 
   /* ---------- IA ---------- */
   $('#btn-ia').addEventListener('click', async () => {

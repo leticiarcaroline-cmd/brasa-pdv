@@ -47,7 +47,7 @@ Foi desenvolvido como atividade extensionista de Engenharia de Software.
    mvn spring-boot:run
    ```
 
-4. Acesse http://localhost:8080 e crie sua conta.
+
 
 ## Configuração
 
@@ -57,4 +57,4 @@ A chave da IA é lida da variável `ANTHROPIC_API_KEY`, definida no
 
 ## Autora
 
-Leticia Caroline Rodrigues De Arruda Lima
+Leticia Caroline Lima
